@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
     <title>Dravius - Modernistyczna Strona</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,13 +22,13 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-color);
             color: var(--primary-color);
             line-height: 1.7;
-            font-size: 18px; 
+            font-size: 18px;
+            overflow-x: hidden;
         }
 
         .cursor-dot, .cursor-outline { display: none; } 
@@ -141,17 +141,23 @@
             .social-grid { grid-template-columns: 1fr 1fr; }
         }
 
-        /* MOBILE ZOOM + większy tekst */
+        /* MOBILE poprawki */
         @media (max-width: 480px) {
-            html {
-                transform: scale(1.15);
-                transform-origin: top center;
-            }
             body {
                 font-size: 16px;
                 line-height: 1.5;
             }
-            header { padding: 1rem 4%; }
+            header { 
+                padding: 1rem 5%;
+                justify-content: space-between;
+            }
+            .logo a {
+                font-size: 1.4rem;
+            }
+            .hamburger-menu {
+                width: 1.8rem;
+                height: 1.8rem;
+            }
             #hero h1 { font-size: 2.4rem; }
             #hero p { font-size: 1rem; }
             section { padding: 50px 5%; }
